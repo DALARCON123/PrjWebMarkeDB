@@ -1,0 +1,59 @@
+##
+
+GET http://127.0.0.1:5000/products
+
+
+
+###
+
+GET http://127.0.0.1:5000/products/1
+
+
+
+###
+
+POST http://127.0.0.1:5000/products
+
+Content-Type: application/json
+
+
+
+{
+
+
+
+"name": "Chaussure post4",
+
+ "description": "Noire post4",
+
+ "price": 81.95
+
+}
+
+
+
+###
+
+DELETE http://127.0.0.1:5000/products/3
+
+
+
+###
+
+PUT http://127.0.0.1:5000/products/4
+
+Content-Type: application/json
+
+
+
+{
+
+
+
+ "name": "Chaussure PUT2 TEST",
+
+ "description": "Noire PUT2",
+
+ "price": 180.95
+
+}

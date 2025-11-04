@@ -1,0 +1,5 @@
+Flask
+Flask-SQLAlchemy
+flask-restful
+flask-marshmallow
+marshmallow-sqlalchemy
