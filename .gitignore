@@ -1,0 +1,36 @@
+# ========== PYTHON (Flask) ==========
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+venv/
+instance/*.db
+.env
+*.log
+
+# ========== ASP.NET ==========
+aspnet/**/bin/
+aspnet/**/obj/
+aspnet/**/.vs/
+aspnet/**/.vscode/
+*.user
+*.suo
+*.dbmdl
+
+# ========== PHP ==========
+php_client/vendor/
+php_client/composer.lock
+
+# ========== DJANGO ==========
+django_client/__pycache__/
+django_client/db.sqlite3
+django_client/venv/
+django_client/staticfiles/
+
+# ========== SYSTEM ==========
+.vscode/
+.idea/
+*.tmp
+*.bak
+.DS_Store
+Thumbs.db
