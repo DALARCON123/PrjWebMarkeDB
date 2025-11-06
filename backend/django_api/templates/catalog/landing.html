@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Bienvenido — GreenMarket{% endblock %}
+
+{% block content %}
+<div class="row align-items-center">
+  <div class="col-lg-6">
+    <h1 class="display-5 fw-bold">Todo lo fresco, en un solo lugar</h1>
+    <p class="lead text-muted">Descubre productos y ofertas. Regístrate gratis y arma tu carrito en minutos.</p>
+    <a class="btn btn-success btn-lg me-2" href="/accounts/signup/">Crear cuenta</a>
+    <a class="btn btn-outline-success btn-lg" href="{% url 'home' %}">Ver tienda</a>
+  </div>
+  <div class="col-lg-6 text-center">
+    <img src="{% static 'img/logo.svg' %}" style="max-height:180px" alt="GreenMarket">
+  </div>
+</div>
+{% endblock %}
