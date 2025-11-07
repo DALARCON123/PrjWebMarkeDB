@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("GreenMarket.Web")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+8a54fd303cf8c4f6dd1806c9f8862e37bbf440d7")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+7efbb2b449c5e3fcbc9003ad62973dcd6b402f75")]
 [assembly: System.Reflection.AssemblyProductAttribute("GreenMarket.Web")]
 [assembly: System.Reflection.AssemblyTitleAttribute("GreenMarket.Web")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
