@@ -1,19 +1,10 @@
-# api_flask/app.py
+# backend/api_flask/app.py
+from models import db, Product
+from ressources import ProductResource
+from schemas import ma
+from flask_restful import Api        # ← FALTABA ESTO
 import os
 from flask import Flask
-from flask_restful import Api
-
-# 👇 Import compatible en ambos modos de ejecución
-# - Modo paquete:   python -m api_flask.app   (desde .../backend)
-# - Modo script:    python app.py             (dentro de .../backend/api_flask)
-try:
-    from .models import db, Product
-    from .ressources import ProductResource
-    from .schemas import ma
-except ImportError:
-    from models import db, Product
-    from ressources import ProductResource
-    from schemas import ma
 
 
 def create_app():
@@ -29,11 +20,11 @@ def create_app():
     db.init_app(app)
     ma.init_app(app)
 
-    # === API REST (mismo patrón del profe) ===
+    # === API REST (profe) ===
     api = Api(app)
     api.add_resource(ProductResource, "/products", "/products/<int:product_id>")
 
-    # === Tablas + seed mínimo si está vacío ===
+    # === Tablas + seed si está vacío ===
     with app.app_context():
         db.create_all()
         if not Product.query.first():
@@ -50,11 +41,7 @@ def create_app():
 app = create_app()
 
 if __name__ == "__main__":
-    # host loopback y puerto 5000 como en clase
     app.run(host="127.0.0.1", port=5000)
-
-
-
 
 
 

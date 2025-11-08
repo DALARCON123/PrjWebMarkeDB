@@ -1,0 +1,3 @@
+cd "D:\INSTITUT TECCART\AUTOMNE 2025\420-RCS-TT RÉALISER UN CONTRAT DE SERVICE SUR BASE DE DONNÉES\ProjetFinFormation\backend\api_flask"
+.\venv\Scripts\activate
+python app.py
