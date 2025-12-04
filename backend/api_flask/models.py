@@ -13,8 +13,9 @@ db = SQLAlchemy(model_class=Base)
 class Product(Base):
     __tablename__= 'products'  #nom de la table BD
 
-    id = Column(Integer, primary_key=True,index=True)
-    picture = Column(String,unique=True,index=True,nullable=False)
-    name = Column(String,unique=True,index=True,nullable=False)
-    description = Column(String,index=True,nullable=False)
-    price = Column(Float,nullable=False)
+    
+    id = Column(Integer, primary_key=True, index=True)
+    picture = Column(String(500), index=True, nullable=False)
+    name = Column(String(200), index=True, nullable=False)
+    description = Column(String(500), index=True, nullable=False)
+    price = Column(Float, nullable=False)

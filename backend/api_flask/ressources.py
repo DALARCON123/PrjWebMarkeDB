@@ -1,9 +1,10 @@
-# ressources.py
 from flask import request
 from flask_restful import Resource
-from models import Product, db        # ← import plano
-from schemas import product_schema, products_schema
+from api_flask.models import Product, db
+from api_flask.schemas import product_schema, products_schema
 from marshmallow import ValidationError
+
+
 
 class ProductResource(Resource):
     def get(self, product_id=None):
@@ -30,8 +31,8 @@ class ProductResource(Resource):
             updated = product_schema.load(data, partial=True)
         except ValidationError as err:
             return {"message": "validationError", "errors": err.messages}, 400
-        for k, v in updated.__dict__.items():
-            if k.startswith("_") or v is None:
+        for k, v in updated.items():
+            if v is None:
                 continue
             setattr(p, k, v)
         db.session.commit()

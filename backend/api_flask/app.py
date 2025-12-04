@@ -1,16 +1,17 @@
 # backend/api_flask/app.py
-from models import db, Product
-from ressources import ProductResource
-from schemas import ma
-from flask_restful import Api        # ← FALTABA ESTO
 import os
 from flask import Flask
+from flask_restful import Api
+from api_flask.models import db, Product
+from api_flask.ressources import ProductResource
+from .schemas import ma
+
 
 
 def create_app():
     app = Flask(__name__)
 
-    # === SQLite en carpeta instance (como en clase) ===
+    # === SQLite en carpeta instance ===
     os.makedirs(app.instance_path, exist_ok=True)
     db_path = os.path.join(app.instance_path, "products.db")
     app.config["SQLALCHEMY_DATABASE_URI"] = f"sqlite:///{db_path}"
@@ -20,11 +21,11 @@ def create_app():
     db.init_app(app)
     ma.init_app(app)
 
-    # === API REST (profe) ===
+    # === API REST ===
     api = Api(app)
     api.add_resource(ProductResource, "/products", "/products/<int:product_id>")
 
-    # === Tablas + seed si está vacío ===
+    # === Tablas + seed 
     with app.app_context():
         db.create_all()
         if not Product.query.first():
@@ -41,10 +42,7 @@ def create_app():
 app = create_app()
 
 if __name__ == "__main__":
-    app.run(host="127.0.0.1", port=5000)
-
-
-
+    app.run(host="127.0.0.1", port=5000, debug=True)
 
 
 

@@ -1,0 +1,66 @@
+:root{
+  --primary:#5b33ff;        /* violeta fuerte */
+  --primary-dark:#3a1ad8;
+  --primary-light:#efeaff;
+  --accent:#00d1b2;         /* turquesa vivo */
+  --danger:#ff4d6d;
+  --bg:#f6f7fb;
+  --ink:#0f172a;
+  --muted:#6b7280;
+}
+
+/* NAVBAR + HERO (sticky-friendly) */
+.wc-navbar{
+  background: linear-gradient(135deg, var(--primary) 0%, #7a5dff 35%, #97a8ff 100%);
+  color:#fff;
+  border-bottom-left-radius:20px;border-bottom-right-radius:20px;
+}
+.wc-brand{gap:.5rem;text-decoration:none}
+.wc-badge{background:#fff;color:var(--primary);font-weight:800;border-radius:10px;padding:.25rem .45rem}
+.wc-brand-text{font-weight:800;color:#fff;margin-left:.25rem}
+.wc-link{color:#fff;opacity:.92}
+.wc-link:hover{color:#fff;opacity:1;text-decoration:underline}
+
+.wc-hero-title{color:#fff}
+.wc-hero-sub{color:#eef;opacity:.95}
+.wc-hero-card{
+  width:280px;height:90px;border-radius:14px;
+  background:linear-gradient(135deg,#fff 0%,#e5fdf7 100%);
+  box-shadow:0 8px 30px rgba(0,0,0,.12);
+}
+
+/* STICKY compensación visual (reduce sombra al hacer scroll) */
+.sticky-top{position:sticky;top:0;z-index:1020}
+
+/* Sidebar / Cards (si no estaban ya) */
+.booking-sidebar{background:#fff;border:2px solid #eceefe;border-radius:14px;transition:.2s}
+.booking-sidebar:hover{box-shadow:0 10px 24px rgba(91,51,255,.18);border-color:var(--primary)}
+.form-control,.form-select{border:2px solid #eceefe;border-radius:12px}
+.form-control:focus,.form-select:focus{border-color:var(--primary);box-shadow:0 0 0 .2rem rgba(91,51,255,.18)}
+.booking-item{background:#fff;border:2px solid #eceefe;border-radius:16px;overflow:hidden;transition:.2s}
+.booking-item:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(91,51,255,.18);border-color:var(--primary)}
+.booking-thumb{width:100%;height:180px;background:#ddd}
+.badge.bg-primary-subtle{background:var(--primary-light);color:var(--primary);padding:.4rem .6rem;border-radius:10px}
+.btn-primary{background:var(--primary);border:none;border-radius:12px}
+.btn-primary:hover{background:var(--primary-dark)}
+.btn-outline-danger{color:var(--danger);border-color:var(--danger);border-radius:12px}
+.btn-outline-danger:hover{background:var(--danger);color:#fff}
+
+/* FAB (floating action button) */
+.wc-fab{
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--primary);
+  border: none;
+}
+.wc-fab:hover{background:var(--primary-dark)}
+.wc-fab-plus{
+  font-size: 28px;
+  line-height: 1;
+  margin-top: -2px;
+}

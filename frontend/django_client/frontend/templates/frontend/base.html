@@ -1,0 +1,59 @@
+{% load static %}
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>{% block title %}GreenMarket.web.DJG{% endblock %}</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="{% static 'frontend/css/site.css' %}" rel="stylesheet">
+</head>
+<body class="bg-light">
+<header class="shadow-sm">
+  <div class="topbar">
+    <div class="container d-flex align-items-center justify-content-between py-3">
+      <a href="{% url 'frontend:home' %}" class="d-flex align-items-center gap-2 text-decoration-none">
+        <img src="{% static 'frontend/img/image.png' %}" width="36" height="36" alt="EcoShop" />
+        <span class="logo-text">GreenMarket.web</span>
+      </a>
+      <nav class="d-flex gap-4">
+        <a href="{% url 'frontend:products' %}" class="nav-link fw-semibold {% if request.resolver_match.url_name in 'home products' %}active{% endif %}">Vitrine</a>
+        <a href="{% url 'frontend:offers' %}" class="nav-link fw-semibold">Offres</a>
+        <a href="{% url 'frontend:support' %}" class="nav-link fw-semibold">Support</a>
+      </nav>
+      <a href="#" class="btn btn-outline-primary btn-sm">Se connecter</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  {% block hero %}
+  <section class="hero">
+  <div class="container py-4">
+    <h1 class="fw-bold text-white mb-1">Catalogue de produits</h1>
+    <p class="text-white-50 mb-0">Gérez votre inventaire facilement.</p>
+  </div>
+</section>
+
+  {% endblock %}
+
+  <div class="container py-4">
+    {% if messages %}
+      {% for m in messages %}
+        <div class="alert alert-{{ m.tags }} shadow-sm">{{ m }}</div>
+      {% endfor %}
+    {% endif %}
+    {% block content %}{% endblock %}
+  </div>
+</main>
+
+<footer class="py-3 text-center small text-muted border-top">
+    <strong>Diana Alarcon</strong> · Institut Teccart · Automne 2025<br>
+    <em>Projet : Réaliser un contrat de service sur base de données</em>
+</footer>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

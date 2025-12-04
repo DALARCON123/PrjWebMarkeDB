@@ -1,0 +1,138 @@
+@model List<WebCatalog.Models.Product>
+
+@{
+    ViewData["Title"] = "ASP.NET";
+    var q = ViewBag.Query as string ?? "";
+    double? minPrice = ViewBag.MinPrice as double?;
+    double? maxPrice = ViewBag.MaxPrice as double?;
+    var sort = ViewBag.Sort as string ?? "name_asc";
+    int page = (int)(ViewBag.Page ?? 1);
+    int pageSize = (int)(ViewBag.PageSize ?? 10);
+    int total = (int)(ViewBag.Total ?? Model.Count);
+    int pages = (int)Math.Ceiling(total / (double)pageSize);
+}
+
+<div class="container-fluid py-3">
+    <div class="row">
+        <!-- SIDEBAR -->
+        <aside class="col-lg-3 col-md-4 mb-3">
+            <div class="card shadow-sm booking-sidebar">
+                <div class="card-body">
+                    <h5 class="mb-3">Filtres</h5>
+
+                    <form method="get" class="vstack gap-3">
+                        <div>
+                            <label class="form-label fw-semibold">Recherche</label>
+                            <input class="form-control" type="search" name="q" value="@q" placeholder="Rechercher...">
+                        </div>
+
+                        <div>
+                            <label class="form-label fw-semibold">Prix</label>
+                            <div class="d-flex gap-2">
+                                <input class="form-control" type="number" step="0.01" name="minPrice" value="@(minPrice?.ToString() ?? "")" placeholder="Min">
+                                <input class="form-control" type="number" step="0.01" name="maxPrice" value="@(maxPrice?.ToString() ?? "")" placeholder="Max">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="form-label fw-semibold">Trier par</label>
+                            <select class="form-select" name="sort">
+                                @if (sort == "name_asc")   { <option value="name_asc" selected>Nom (A→Z)</option> }
+                                else                       { <option value="name_asc">Nom (A→Z)</option> }
+
+                                @if (sort == "name_desc")  { <option value="name_desc" selected>Nom (Z→A)</option> }
+                                else                       { <option value="name_desc">Nom (Z→A)</option> }
+
+                                @if (sort == "price_asc")  { <option value="price_asc" selected>Prix (bas→haut)</option> }
+                                else                       { <option value="price_asc">Prix (bas→haut)</option> }
+
+                                @if (sort == "price_desc") { <option value="price_desc" selected>Prix (haut→bas)</option> }
+                                else                       { <option value="price_desc">Prix (haut→bas)</option> }
+                            </select>
+                        </div>
+
+                        <div class="d-flex gap-2">
+                            <button class="btn btn-primary flex-fill" type="submit">Appliquer</button>
+                            <a class="btn btn-outline-secondary flex-fill" href="@Url.Action("Index","Products")">Réinitialiser</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </aside>
+
+        <!-- LISTE PRINCIPALE -->
+        <section class="col-lg-9 col-md-8">
+            <div class="d-flex align-items-center justify-content-between mb-2">
+                <h4 class="mb-0">Résultats</h4>
+                <a class="btn btn-primary btn-sm" asp-action="Create">➕ Ajouter un produit</a>
+            </div>
+
+            @if (!Model.Any())
+            {
+                <div class="alert alert-info">Aucun produit trouvé.</div>
+            }
+            else
+            {
+                <div class="vstack gap-3">
+                    @foreach (var p in Model)
+                    {
+                        <div class="card shadow-sm booking-item">
+                            <div class="row g-0">
+                                <div class="col-sm-4">
+                                    <div class="booking-thumb" style="background:url('@p.picture') center/cover no-repeat;"></div>
+                                </div>
+                                <div class="col-sm-8">
+                                    <div class="card-body d-flex flex-column h-100">
+                                        <div class="d-flex align-items-start justify-content-between">
+                                            <div>
+                                                <h5 class="mb-1">@p.name</h5>
+                                                <p class="text-muted mb-2">@p.description</p>
+                                            </div>
+                                            <div class="text-end">
+                                                <div class="badge bg-primary-subtle text-primary fw-semibold fs-6">@p.price $</div>
+                                            </div>
+                                        </div>
+
+                                        <div class="mt-auto d-flex justify-content-end gap-2">
+                                            <a class="btn btn-outline-secondary btn-sm" href="@Url.Action("Edit","Products", new { id = p.id })">✏️ Modifier</a>
+                                            <a class="btn btn-outline-danger btn-sm" href="@Url.Action("Delete","Products", new { id = p.id })">🗑️ Supprimer</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+
+                <!-- PAGINATION -->
+                @if (pages > 1)
+                {
+                    <nav class="mt-3">
+                        <ul class="pagination justify-content-center">
+                            <li class="page-item @(page == 1 ? "disabled" : "")">
+                                <a class="page-link" href="@Url.Action("Index", new { page = 1, q, minPrice, maxPrice, sort })">« Première</a>
+                            </li>
+                            <li class="page-item @(page == 1 ? "disabled" : "")">
+                                <a class="page-link" href="@Url.Action("Index", new { page = page-1, q, minPrice, maxPrice, sort })">‹ Précédente</a>
+                            </li>
+
+                            @for (int i = Math.Max(1, page - 2); i <= Math.Min(pages, page + 2); i++)
+                            {
+                                <li class="page-item @(i == page ? "active" : "")">
+                                    <a class="page-link" href="@Url.Action("Index", new { page = i, q, minPrice, maxPrice, sort })">@i</a>
+                                </li>
+                            }
+
+                            <li class="page-item @(page == pages ? "disabled" : "")">
+                                <a class="page-link" href="@Url.Action("Index", new { page = page+1, q, minPrice, maxPrice, sort })">Suivante ›</a>
+                            </li>
+                            <li class="page-item @(page == pages ? "disabled" : "")">
+                                <a class="page-link" href="@Url.Action("Index", new { page = pages, q, minPrice, maxPrice, sort })">Dernière »</a>
+                            </li>
+                        </ul>
+                    </nav>
+                }
+            }
+        </section>
+    </div>
+</div>

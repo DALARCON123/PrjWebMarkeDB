@@ -1,0 +1,24 @@
+{% extends "frontend/base.html" %}
+
+{% block content %}
+<h3 class="mb-3">Supprimer le produit</h3>
+<div class="card p-3 shadow-sm">
+  {% if product %}
+    <div class="d-flex align-items-center gap-3">
+      <img src="{{ product.picture }}" style="width:120px;border-radius:10px;">
+      <div>
+        <div class="fw-bold">{{ product.name }}</div>
+        <div class="text-muted small">{{ product.description }}</div>
+      </div>
+    </div>
+    <hr>
+    <form method="post">
+      {% csrf_token %}
+      <button class="btn btn-danger">Supprimer</button>
+      <a class="btn btn-outline-secondary" href="{% url 'frontend:products' %}">Annuler</a>
+    </form>
+  {% else %}
+    <div class="alert alert-warning">Produit introuvable.</div>
+  {% endif %}
+</div>
+{% endblock %}
